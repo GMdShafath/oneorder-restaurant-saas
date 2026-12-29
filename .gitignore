@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+LOCAL-LOGINS.txt
+release/
+.claude/

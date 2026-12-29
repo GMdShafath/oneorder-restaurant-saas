@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #e0e3ff;
+  --color-brand-500: #5b5bf0;
+  --color-brand-600: #4a45e4;
+  --color-brand-700: #3b35c4;
+  --color-ink: #0f1222;
+  --color-canvas: #f6f7f9;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / .05), 0 0 0 1px rgb(16 24 40 / .06);
+  --shadow-raised: 0 12px 32px -8px rgb(16 24 40 / .18), 0 0 0 1px rgb(16 24 40 / .06);
+}
+
+@layer base {
+  body { @apply bg-canvas text-ink antialiased; font-feature-settings: "cv11", "ss01"; }
+  h1, h2, h3 { letter-spacing: -0.015em; }
+  button, [role="button"], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+}
+
+@layer components {
+  .input { @apply h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm shadow-xs outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-500 focus:ring-3 focus:ring-brand-500/15 disabled:bg-slate-100; }
+  textarea.input { @apply h-auto py-2; }
+  input[type="file"].input { @apply h-auto py-1.5; }
+  code.input { @apply h-auto py-2; }
+  .card { @apply rounded-2xl bg-white shadow-card; }
+
+  /* The home page hero: navy with an indigo glow. Shared by every page header. */
+  .hero { @apply relative overflow-hidden bg-ink text-white; background-image: radial-gradient(60rem 26rem at 50% -20%, rgb(91 91 240 / .5), transparent); }
+  .hero [role="group"] { @apply !bg-white; }
+  .hero [role="group"] [aria-pressed="true"] { @apply !bg-brand-600 !text-white; }
+  .hero label.card, .hero .input { @apply text-ink; }
+  .pill { @apply w-fit rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-200 ring-1 ring-white/15; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.animate-rise { animation: rise .18s ease-out; }
+
+#print-root { display: none; }
+@media print {
+  body > #root { display: none; }
+  #print-root { display: block; font-family: monospace; width: 72mm; color: #000; background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
